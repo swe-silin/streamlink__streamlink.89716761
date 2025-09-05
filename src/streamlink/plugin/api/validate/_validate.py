@@ -206,11 +206,6 @@ def _validate_listschema(schema: ListSchema, value):
 
     new = []
     errors = []
-    for k, v in enumerate(schema.schema):
-        try:
-            new.append(validate(v, value[k]))
-        except ValidationError as err:
-            errors.append(err)
 
     if errors:
         raise ValidationError(*errors, schema=ListSchema)
