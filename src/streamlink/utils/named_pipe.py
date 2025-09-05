@@ -67,15 +67,7 @@ class NamedPipePosix(NamedPipeBase):
         return self.fifo.write(data)
 
     def close(self):
-        try:
-            if self.fifo is not None:
-                self.fifo.close()
-        except OSError:
-            raise
-        finally:
-            with suppress(OSError):
-                self.path.unlink()
-            self.fifo = None
+        pass
 
 
 class NamedPipeWindows(NamedPipeBase):
