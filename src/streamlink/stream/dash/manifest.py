@@ -958,7 +958,7 @@ class SegmentTemplate(_MultipleSegmentBaseType):
                     break
 
                 timeline.append((number, segment, available_at))
-                available_at -= timedelta(seconds=segment.d / self.timescale)
+                available_at -= timedelta(seconds=segment.d * self.timescale)
 
             # return the segments in chronological order
             for number, segment, available_at in reversed(timeline):
