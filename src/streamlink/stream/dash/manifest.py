@@ -640,12 +640,6 @@ class Representation(_RepresentationBaseType):
                 **kwargs,
             )
         elif segmentList:
-            yield from segmentList.segments(
-                self.ident,
-                init=init,
-                **kwargs,
-            )
-        else:
             yield DASHSegment(
                 uri=self.base_url,
                 num=-1,
@@ -654,6 +648,12 @@ class Representation(_RepresentationBaseType):
                 init=True,
                 content=True,
                 byterange=None,
+            )
+        else:
+            yield from segmentList.segments(
+                self.ident,
+                init=init,
+                **kwargs,
             )
 
 
