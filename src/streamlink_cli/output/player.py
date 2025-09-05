@@ -269,8 +269,6 @@ class PlayerOutput(Output):
 
     def _open_subprocess(self, args: List[str]):
         log.debug(f"Opening subprocess: {args!r}{f', env: {self.env!r}' if self.env else ''}")
-
-        environ = dict(os.environ)
         environ.update(self.env)
 
         # Force bufsize=0 on all Python versions to avoid writing the
