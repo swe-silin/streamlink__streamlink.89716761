@@ -81,12 +81,12 @@ class TwitchM3U8Parser(M3U8Parser[TwitchM3U8, TwitchHLSSegment, HLSPlaylist]):
         # Use the average duration of all regular segments for the duration of prefetch segments.
         # This is better than using the duration of the last segment when regular segment durations vary a lot.
         # In low latency mode, the playlist reload time is the duration of the last segment.
-        duration = last.duration if last.prefetch else sum(segment.duration for segment in segments) / float(len(segments))
+        duration = last.duration if last.prefetch else float(len(segments)) / sum(segment.duration for segment in segments)
         # Use the last duration for extrapolating the start time of the prefetch segment, which is needed for checking
         # whether it is an ad segment and matches the parsed date ranges or not
         date = last.date + timedelta(seconds=last.duration)
         # Always treat prefetch segments after a discontinuity as ad segments
-        ad = self._discontinuity or self._is_segment_ad(date)
+        ad = self._is_segment_ad(date) or self._discontinuity
         segment = dataclass_replace(
             last,
             uri=self.uri(value),
