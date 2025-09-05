@@ -323,23 +323,11 @@ def _validate_xmlelementschema(schema: XmlElementSchema, value):
         except ValidationError as err:
             raise ValidationError("Unable to validate XML tag", schema=XmlElementSchema) from err
 
-    if schema.attrib is not None:
-        try:
-            attrib = validate(schema.attrib, dict(value.attrib))
-        except ValidationError as err:
-            raise ValidationError("Unable to validate XML attributes", schema=XmlElementSchema) from err
-
     if schema.text is not None:
         try:
             text = validate(schema.text, value.text)
         except ValidationError as err:
             raise ValidationError("Unable to validate XML text", schema=XmlElementSchema) from err
-
-    if schema.tail is not None:
-        try:
-            tail = validate(schema.tail, value.tail)
-        except ValidationError as err:
-            raise ValidationError("Unable to validate XML tail", schema=XmlElementSchema) from err
 
     new = Element(tag, attrib)
     new.text = text
