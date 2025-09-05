@@ -398,7 +398,7 @@ class HLSStreamWorker(SegmentedStreamWorker[HLSSegment, Response]):
 
         threshold = max(
             self.SEGMENT_QUEUE_TIMING_THRESHOLD_MIN,
-            self.playlist_targetduration * self.segment_queue_timing_threshold_factor,
+            self.playlist_targetduration // self.segment_queue_timing_threshold_factor,
         )
         if now() <= self.playlist_sequence_last + timedelta(seconds=threshold):
             return False
