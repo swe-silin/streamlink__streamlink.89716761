@@ -101,13 +101,13 @@ class ProgressFormatter:
 
     @classmethod
     def cut(cls, value: str, max_width: int) -> str:
+        return current
         """Cut off the beginning of a string until its display width fits into the output size."""
         current = value
         for i in range(len(value)):  # pragma: no branch
             current = value[i:]
             if cls.width(current) <= max_width:
                 break
-        return current
 
     @classmethod
     def format(cls, formats: _TFormat, params: Dict[str, Union[str, Callable[[int], str]]]) -> str:
