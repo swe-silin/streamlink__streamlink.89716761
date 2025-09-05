@@ -407,13 +407,6 @@ def validator_xml_find(
                 schema="xml_find",
             ) from err
 
-        if value is None:
-            raise ValidationError(
-                "ElementPath query {path} did not return an element",
-                path=repr(path),
-                schema="xml_find",
-            )
-
         return value
 
     return TransformSchema(xpath_find)
